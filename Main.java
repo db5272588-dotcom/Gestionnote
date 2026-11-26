@@ -47,6 +47,11 @@ public class Main {
                 case 11:
                     afficherAnnuaire();
                     break;
+                case 12:
+                    supprimerEnseignant();
+                    break;
+                case 13 :
+                    supprimerEtudiant();
                 case 0:
                     System.out.println("Bye Bye !!!!!!!!");
                     break;
@@ -71,6 +76,8 @@ public class Main {
         System.out.println("9. Modifier Etudiant");
         System.out.println("10.Modifier Enseingant");
         System.out.println("11. Afficher annuaire");
+        System.out.println("12. Supprimer Enseignant");
+        System.out.println("13. Supprimer Etudiant");
         System.out.println("0. Quitter");
         System.out.println("================================================");
         System.out.print(" votre Choix : ");
@@ -135,6 +142,24 @@ public class Main {
             System.out.println("_____________ FIN AFFICHAGE ENSEIGNAT _____________\n");
         }
     }
+
+    public void supprimerEnseignant() {
+
+        System.out.print("Nom de l'enseignant à supprimer : ");
+        String nom = sc.nextLine();
+
+        Enseignat e = rechercherEnseignatParNom(nom);
+
+        if (e == null) {
+            System.out.println("Enseignant introuvable !");
+        } else {
+            enseignats.remove(e);
+            personnes.remove(e);
+
+            System.out.println("Enseignant supprimé avec succès !");
+        }
+    }
+
     // 5- Affichage de Etudiant
 
     public void afficherEtudiant() {
@@ -172,6 +197,24 @@ public class Main {
         }
         System.out.println("_____________ FIN RECHERCHE ETUDIANT _____________\n");
     }
+
+    public void supprimerEtudiant() {
+
+        System.out.print("Matricule de l'étudiant à supprimer : ");
+        String matricule = sc.nextLine();
+
+        Etudiant e = rechercherParMatricul(matricule);
+
+        if (e == null) {
+            System.out.println("Etudiant introuvable !");
+        } else {
+            etudiants.remove(e);
+            personnes.remove(e);
+
+            System.out.println("Etudiant supprimé avec succès !");
+        }
+    }
+
 
     // 7 - saisie notes
     public void saisieNote() {
